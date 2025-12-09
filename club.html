@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>School Club Information</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        body {
+            background-color: #F3CEC9;
+            font-family: 'Gill Sans', 'Gill Sans MT', sans-serif;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #F89C86 !important;
+        }
+
+        /* Main Club Card Style */
+        .club-card {
+            width: 900px;
+            margin: auto;
+            margin-top: 120px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border: 3px solid #F3B5A8;
+        }
+
+        h1 {
+            color: #B5442A;
+            font-weight: bold;
+        }
+
+        select {
+            width: 100%;
+            border: 2px solid #E5A399;
+            padding: 12px;
+            border-radius: 6px;
+            color: #5a5a5a;
+        }
+
+        .info-box {
+            background: #F9D7D0;
+            padding: 20px;
+            border-radius: 10px;
+            margin-top: 25px;
+            border: 2px solid #F3B5A8;
+            display: none;
+            white-space: pre-line;
+        }
+
+        button {
+            background-color: #B5442A;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        /* Top banner image */
+        .club-banner {
+            width: 100%;
+            max-width: 900px;
+            margin: 140px auto 30px auto;  /* center + spacing below navbar */
+            text-align: center;
+        }
+        
+        .banner-img {
+            width: 100%;
+            height: auto;
+            border-radius: 18px;
+            border: 3px solid #F3B5A8;
+            box-shadow: 0 0 18px rgba(0,0,0,0.15);
+            object-fit: cover;
+        }
+
+
+    </style>
+</head>
+
+<body>
+
+<!-- Navigation Bar -->
+<nav class="navbar navbar-expand-md fixed-top">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="index.html">
+            <img src="teezschool.png" width="50" height="50" class="rounded-circle">
+        </a>
+
+		<div class="collapse navbar-collapse">
+			<ul class="navbar-nav me-auto">
+				<li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+				<li class="nav-item"><a class="nav-link text-white" href="calc.html">GWA Calculator</a></li>
+				<li class="nav-item"><a class="nav-link text-white" href="club.html">School Club Info</a></li>
+			</ul>
+		</div>
+	</div>
+</nav>
+
+<!-- Main Card -->
+<div class="club-card">
+
+    <center><h1>School Club Information</h1></center>
+
+    <label style="color:#B5442A; font-weight:bold;">Select a club:</label>
+    
+    <select id="club_select">
+        <option value="Robotics">Robotics Club</option>
+        <option value="Arts">Arts Club</option>
+        <option value="Sports">Sports Club</option>
+        <option value="Music">Music Club</option>
+    </select>
+
+    <button py-click="show_info">Show Club Information</button>
+
+    <div id="club_output" class="info-box"></div>
+
+    <div class="club-banner">
+    <img src="teeezschool.jpg" alt="School Club Banner" class="banner-img">
+</div>
+
+</div>
+
+<!-- Load external PyScript file -->
+<script type="py" src="club.py"></script>
+
+</body>
+</html>

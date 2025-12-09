@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Grade Calculator</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/css/bootstrap.min.css"
+      rel="stylesheet">
+
+    <script type="module" src="https://pyscript.net/releases/2024.1.1/core.js"></script>
+
+    <style>
+        body {
+            background-color: #F3CEC9; /* Soft peach */
+            font-family: 'Gill Sans', 'Gill Sans MT', sans-serif;
+        }
+
+        /* Main Card */
+        .calculator-card {
+            width: 650px;
+            margin: auto;
+            margin-top: 120px;
+            background: white;
+            border-radius: 20px;
+            padding: 40px;
+            box-shadow: 0 0 20px rgba(0,0,0,0.1);
+            border: 3px solid #F3B5A8;
+        }
+
+        h1 {
+            color: #B5442A;
+            font-weight: bold;
+        }
+
+        .label-box {
+            background-color: #B5442A;
+            color: white;
+            width: 110px;
+            padding: 10px;
+            border-radius: 6px 0 0 6px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .field-row {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 18px;
+        }
+
+        .input-container {
+            display: flex;
+            width: 100%;
+        }
+
+        .input-container input {
+            width: 100%;
+            border-radius: 0 6px 6px 0;
+            border: 2px solid #E5A399;
+            padding: 10px;
+        }
+
+        #first, #last {
+            width: 100%;
+            border: 2px solid #E5A399;
+            padding: 10px;
+            border-radius: 6px;
+        }
+
+        button {
+            background-color: #B5442A;
+            color: white;
+            width: 100%;
+            padding: 14px;
+            border-radius: 10px;
+            border: none;
+            font-size: 18px;
+            font-weight: bold;
+            margin-top: 20px;
+        }
+
+        #grades_container {
+            background: #F9D7D0;
+            padding: 15px;
+            border-radius: 10px;
+            border: 2px solid #F3B5A8;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: #F89C86 !important;
+        }
+
+        /* NEW SEARCH BAR DESIGN */
+        .navbar-search {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .navbar-search input {
+            padding: 8px 12px;
+            border-radius: 8px;
+            border: none;
+            background: #FFEFEA;
+            color: #5a5a5a;
+            width: 180px;
+            height: 40px;
+            outline: none;
+        }
+
+        .navbar-search input::placeholder {
+            color: #9c6f6b;
+        }
+
+        .navbar-search button {
+            background-color: #C04D34;
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 8px;
+            height: 40px;
+            font-weight: bold;
+            transition: 0.2s ease;
+        }
+
+        .navbar-search button:hover {
+            background-color: #A83E29;
+        }
+    </style>
+</head>
+
+<body>
+
+<!-- Nav Bar -->
+<nav class="navbar navbar-expand-md fixed-top">
+	<div class="container-fluid">
+		<a class="navbar-brand" href="index.html">
+            <img src="teezschool.png" width="50" height="50" class="rounded-circle">
+        </a>
+
+		<div class="collapse navbar-collapse">
+			<ul class="navbar-nav me-auto">
+				<li class="nav-item"><a class="nav-link text-white" href="index.html">Home</a></li>
+				<li class="nav-item"><a class="nav-link text-white" href="calc.html">GWA Calculator</a></li>
+				<li class="nav-item"><a class="nav-link text-white" href="club.html">School Club Info</a></li>
+			</ul>
+
+
+		</div>
+	</div>
+</nav>
+
+<!-- Main Card -->
+<div class="calculator-card">
+
+    <center><h1>Student Grade Calculator</h1></center>
+    <br>
+
+    <label class="label-box">First Name</label>
+    <input type="text" id="first" placeholder="Enter your first name">
+    <br><br>
+
+    <label class="label-box">Last Name</label>
+    <input type="text" id="last" placeholder="Enter your last name">
+    <br><br>
+
+    <h4 style="color:#B5442A; font-weight:bold;">Enter your grades:</h4>
+    <br>
+
+    <div class="field-row">
+        <div class="input-container">
+            <div class="label-box">Science</div>
+            <input type="number" id="science" placeholder="Grade">
+        </div>
+
+        <div class="input-container">
+            <div class="label-box">Math</div>
+            <input type="number" id="math" placeholder="Grade">
+        </div>
+    </div>
+
+    <div class="field-row">
+        <div class="input-container">
+            <div class="label-box">English</div>
+            <input type="number" id="english" placeholder="Grade">
+        </div>
+
+        <div class="input-container">
+            <div class="label-box">Filipino</div>
+            <input type="number" id="filipino" placeholder="Grade">
+        </div>
+    </div>
+
+    <div class="field-row">
+        <div class="input-container">
+            <div class="label-box">ICT</div>
+            <input type="number" id="ict" placeholder="Grade">
+        </div>
+
+        <div class="input-container">
+            <div class="label-box">SS</div>
+            <input type="number" id="ss" placeholder="Grade">
+        </div>
+    </div>
+
+    <button py-click="compute_average">Calculate GWA</button>
+
+    <br><br>
+
+    <div id="grades_container" style="display:none;">
+        <p>Science: <span id="science_output"></span></p>
+        <p>Math: <span id="math_output"></span></p>
+        <p>English: <span id="english_output"></span></p>
+        <p>Filipino: <span id="filipino_output"></span></p>
+        <p>ICT: <span id="ict_output"></span></p>
+        <p>SS: <span id="ss_output"></span></p>
+    </div>
+
+    <br>
+    <div id="name"></div>
+    <div id="output"></div>
+
+</div>
+
+<script type="py" src="main.py"></script>
+
+</body>
+</html>
